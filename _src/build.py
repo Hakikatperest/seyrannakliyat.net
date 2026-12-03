@@ -17,6 +17,7 @@ Tasarım/performans kuralları:
   · Görseller <picture> + srcset ile boyuta göre servis edilir.
 """
 import os, sys, re, html, shutil
+from w4_imza import imza_ic as _w4_ic, imza_tam as _w4_tam  # Web4Medya imzası tek kaynak
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import FIRMA, OZELLIKLER, HIZMETLER, ILCELER, SSS, ADIMLAR, IPUCU
 
@@ -193,13 +194,7 @@ def w4_kredi():
     kalır. 27 sayfadan çıkan site geneli, anahtar kelimeli tasarımcı bağlantısı
     Google'ın link şeması tarifine giriyor — bilinçli tercih, geri çevirme.
     """
-    return """<div class="w4">
-      <div class="w4-bag">
-        <span class="w4-etiket">Web Tasarım</span>
-        <a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener"
-           title="Web4Medya — web tasarım ve Google Ads">Web<span class="w4-d">4</span>Medya</a>
-      </div>
-    </div>"""
+    return '<div class="w4">' + _w4_ic('html.w4i-gorunur #bildirim{opacity:0!important;visibility:hidden!important;pointer-events:none!important}', True) + '</div>'
 
 def alt_bilgi():
     ilce_bag = ''.join(
